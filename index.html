@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Страница Любви</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            background-color: #1a1a1a;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 20px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid #ff4d6d;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: #ff4d6d;
+            text-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
+        }
+
+        main {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+
+        .background-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .small-heart {
+            position: absolute;
+            color: #ffb3c1;
+            font-size: 12px;
+            animation: float 5s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        .big-heart-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .big-heart {
+            font-size: 250px;
+            color: #ff4d6d;
+            filter: drop-shadow(0 0 20px #ff4d6d);
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        .love-text {
+            position: absolute;
+            width: 200px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            pointer-events: none;
+        }
+
+        footer {
+            padding: 15px;
+            text-align: center;
+            background: linear-gradient(to top, rgba(255, 77, 109, 0.1), transparent);
+            font-size: 0.9rem;
+            color: #ffb3c1;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.9; }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Love Page</h1>
+    </header>
+
+    <main id="main">
+        <div class="background-hearts" id="heart-box"></div>
+        
+        <div class="big-heart-container">
+            <div class="big-heart">❤</div>
+            <div class="love-text">Люблю тебя Алечка!</div>
+        </div>
+    </main>
+
+    <footer>
+        Сделано с любовью &bull; 2026
+    </footer>
+
+    <script>
+        const container = document.getElementById('heart-box');
+        const heartCount = 30;
+
+        for (let i = 0; i < heartCount; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'small-heart';
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = Math.random() * 100 + 'vh';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.fontSize = (Math.random() * 10 + 10) + 'px';
+            container.appendChild(heart);
+        }
+    </script>
+</body>
+</html>
